@@ -1,0 +1,69 @@
+# Задержка перед телепортом в секундах (0 = мгновенно). При движении телепорт отменяется.
+# Право homewarp.nodelay отключает задержку.
+teleport-delay: 3
+
+# Сколько секунд действует запрос /tpa
+tpa-timeout: 60
+
+# Группа определяется правом "<префикс><группа>" (у LuckPerms это group.<имя>)
+group-permission-prefix: "group."
+
+# Лимиты домов. Порядок: от самой низкой привилегии к самой высокой.
+# Если у игрока несколько групп, берётся последняя подходящая из этого списка.
+default-limit: 1
+home-limits:
+  igrok: 1
+  mstitel: 2
+  voin: 3
+  elita: 5
+  pokoritel: 8
+  youtuber: 12
+
+# Право homewarp.home.unlimited снимает лимит полностью.
+
+messages:
+  prefix: "&8[&6HW&8] &r"
+  only-player: "&cЭту команду можно использовать только в игре."
+  invalid-name: "&cНедопустимое имя. Используйте до 16 букв, цифр, _ или - (имя list занято)."
+  world-missing: "&cМир этой точки сейчас не загружен."
+  reloaded: "&aКонфиг и данные перезагружены."
+
+  home-set: "&aДом &e{name} &aсохранён &7({count}/{limit})."
+  home-limit: "&cЛимит домов для привилегии &e{rank}&c: {limit}. Удалите дом через /delhome или повысьте привилегию."
+  home-not-found: "&cДом &e{name} &cне найден. Список: /home list"
+  home-deleted: "&aДом &e{name} &aудалён."
+  home-list: "&6Ваши дома &7({count}/{limit}, привилегия &e{rank}&7)&6: &f{homes}"
+  home-list-empty: "&eУ вас нет домов (лимит: {limit}). Создайте: /sethome [имя]"
+  home-pick: "&eУкажите имя дома: /home <имя>. Список: /home list"
+  usage-delhome: "&cИспользование: /delhome [имя]"
+
+  warp-set: "&aВарп &e{name} &aсохранён."
+  warp-not-found: "&cВарп &e{name} &cне найден. Список: /warp list"
+  warp-deleted: "&aВарп &e{name} &aудалён."
+  warp-list: "&6Варпы &7({count})&6: &f{warps}"
+  warp-list-empty: "&eВарпов пока нет."
+  usage-setwarp: "&cИспользование: /setwarp <имя>"
+  usage-delwarp: "&cИспользование: /delwarp <имя>"
+
+  teleport-wait: "&7Телепортация через &e{seconds} &7сек. Не двигайтесь."
+  teleport-cancelled: "&cТелепортация отменена: вы подвигались."
+  teleport-failed: "&cНе удалось телепортироваться."
+  teleport-home: "&aВы телепортированы домой: &e{name}&a."
+  teleport-warp: "&aВы телепортированы на варп &e{name}&a."
+  teleport-player: "&aВы телепортированы к игроку &e{player}&a."
+
+  usage-tpa: "&cИспользование: /tpa <игрок>"
+  player-not-found: "&cИгрок не найден."
+  tpa-self: "&cНельзя отправить запрос самому себе."
+  tpa-sent: "&aЗапрос отправлен игроку &e{player}&a. Он действует {seconds} сек."
+  tpa-received: "&e{player} &6хочет телепортироваться к вам. &7(/tpyes — принять, /tpno — отклонить)"
+  tpa-auto-sent: "&aИгрок &e{player} &aпринимает запросы автоматически."
+  tpa-auto-target: "&e{player} &6телепортируется к вам (включён /tpauto)."
+  tpa-none: "&cУ вас нет активных запросов."
+  tpa-requester-offline: "&cИгрок, отправивший запрос, уже вышел."
+  tpa-accepted-target: "&aВы приняли запрос от &e{player}&a."
+  tpa-accepted-sender: "&e{player} &aпринял ваш запрос."
+  tpa-denied-target: "&cВы отклонили запрос от &e{player}&c."
+  tpa-denied-sender: "&e{player} &cотклонил ваш запрос."
+  auto-on: "&aАвтопринятие запросов &lвключено&a. Отключить: /tpautono"
+  auto-off: "&cАвтопринятие запросов &lвыключено&c."

@@ -1,0 +1,76 @@
+name: HomeWarp
+version: 1.0.0
+main: ru.homewarp.HomeWarpPlugin
+api-version: "1.21"
+description: Дома, варпы и телепортация между игроками с лимитами по привилегиям
+loadbefore: [Essentials, EssentialsX]
+softdepend: [LuckPerms]
+
+commands:
+  sethome:
+    description: Установить дом
+    usage: /sethome [имя]
+    permission: homewarp.home
+  home:
+    description: Телепорт домой / список домов
+    usage: /home [имя|list]
+    permission: homewarp.home
+  delhome:
+    description: Удалить дом
+    usage: /delhome [имя]
+    permission: homewarp.home
+  setwarp:
+    description: Создать варп
+    usage: /setwarp <имя>
+    permission: homewarp.warp.admin
+  warp:
+    description: Телепорт на варп / список варпов
+    usage: /warp <имя|list>
+    permission: homewarp.warp
+  delwarp:
+    description: Удалить варп
+    usage: /delwarp <имя>
+    permission: homewarp.warp.admin
+  tpa:
+    description: Запрос телепорта к игроку
+    usage: /tpa <игрок>
+    permission: homewarp.tpa
+  tpyes:
+    description: Принять запрос телепорта
+    usage: /tpyes [игрок]
+    aliases: [tpaccept]
+    permission: homewarp.tpa
+  tpno:
+    description: Отклонить запрос телепорта
+    usage: /tpno [игрок]
+    aliases: [tpdeny]
+    permission: homewarp.tpa
+  tpauto:
+    description: Автоматически принимать запросы телепорта
+    usage: /tpauto
+    permission: homewarp.tpa
+  tpautono:
+    description: Выключить автопринятие запросов
+    usage: /tpautono
+    permission: homewarp.tpa
+  homewarp:
+    description: Управление плагином
+    usage: /homewarp reload
+    aliases: [hw]
+    permission: homewarp.admin
+
+permissions:
+  homewarp.home:
+    default: true
+  homewarp.home.unlimited:
+    default: op
+  homewarp.warp:
+    default: true
+  homewarp.warp.admin:
+    default: op
+  homewarp.tpa:
+    default: true
+  homewarp.nodelay:
+    default: op
+  homewarp.admin:
+    default: op
